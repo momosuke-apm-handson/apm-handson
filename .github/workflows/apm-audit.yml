@@ -16,6 +16,7 @@ on:
 permissions:
     contents: read
     security-events: write # upload-sarif に必要
+    actions: read # upload-sarif が workflow run 情報を取得するのに必要
 
 jobs:
     apm-audit:
