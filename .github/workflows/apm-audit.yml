@@ -31,6 +31,7 @@ jobs:
               run: apm audit --ci
 
             - name: Policy checks (<your-org>/.github/apm-policy.yml)
+              if: always() # Baseline が落ちても SARIF は必ず生成する
               run: apm audit --ci --policy org --no-cache -f sarif -o policy-report.sarif
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
